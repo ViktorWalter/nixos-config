@@ -97,6 +97,7 @@
   #to allow threema to store keys and allow persistant login
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.login.enableGnomeKeyring = true; # or whatever your login PAM service is called (e.g. "sddm", "gdm", "greetd")
+  xdg.portal.config.common."org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ]; #to make keyring accessible by Threema
 
   nixpkgs.config.allowUnfree = true;
 

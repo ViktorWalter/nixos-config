@@ -85,16 +85,16 @@ TODO: Ideally, these should all be automated
 ## File structure
 The setup is based on [Nix Flakes](https://wiki.nixos.org/wiki/NixOS_system_configuration#Defining_NixOS_as_a_flake) .
 - The "main" file is `./flake.nix` with the most high-level settings.
-`./flake.nix` then references `./configuration.nix`, one of `./hosts/currHostName/configuration.nix` files and `./home.nix`.
+`./flake.nix` then references `./configuration.nix`, one of `./hosts/currHostName/configuration.nix` files and `./home/home.nix`.
 The file is associated with `./flake.lock` that locks down specific versions of packages.
 - `./configuration.nix` contains basic configurations that should apply to all my machines.
 - `./hosts/currHostName/configuration.nix` contains configuration extensions specific to a given machine and it references the associated `./hosts/currHostName/hardware-configuration.nix` generated in a fresh install.
-- `./home.nix` is a config for [Home Manager](https://wiki.nixos.org/wiki/Home_Manager) that references module files from `./home-manager` containing configurations of various programs
+- `./home/home.nix` is a config for [Home Manager](https://wiki.nixos.org/wiki/Home_Manager) that references module files from `./home` containing configurations of various programs
 
 In some files, the `hostName` variable is used ad-hoc to make some steps specific to a certain machine
 ## Usage notes
 - Whenever you make a change in these configs, run `sudo nixos-rebuild switch` to apply them.
-- Most program configurations such as for `i3`, `neovim`, etc. are generated from `.nix` files in `./home-manager`.
+- Most program configurations such as for `i3`, `neovim`, etc. are generated from `.nix` files in `./home`.
 These are intended to be edited with care such that they remain universally suitable for my future machines.
-- For "ad-hoc" changes that are host-specific, I source sub-configs such as `~/.my.vimrc` which are linked to host-specific files such as `./home-manager/i3/currHostName-dotvimrc` using the `.nix` configs.
+- For "ad-hoc" changes that are host-specific, I source sub-configs such as `~/.my.vimrc` which are linked to host-specific files such as `./home/i3/currHostName-dotvimrc` using the `.nix` configs.
 This allows me to do spurious, non-universal additions or changes to program behavior from `~/` and then commit the changes from `/etc/nixos`.

@@ -99,7 +99,7 @@
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.extraSpecialArgs = { inherit hostName athame-flake fresh-pkgs self sup-flake; }; 
-              home-manager.users.viktor = import ./home.nix;
+              home-manager.users.viktor = import ./home/home.nix;
             }
 
             ({ pkgs, ... }: {
