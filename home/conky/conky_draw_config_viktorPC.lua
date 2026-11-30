@@ -156,7 +156,7 @@ elements = {
 },
 {
     kind = 'bar_graph',
-    conky_value = 'exec iostat -dx /dev/nvme0n1 | awk \'/nvme0n1/ {print $16}\'',
+    conky_value = 'exec iostat -dx /dev/nvme0n1 | awk \'/nvme0n1/ {print $23}\'',
     from = {x = 95, y = 20},
     to = {x = 95, y = 0},
     background_thickness = 4,
@@ -166,7 +166,7 @@ elements = {
 },
 {
     kind = 'bar_graph',
-    conky_value = 'exec iostat -dx /dev/nvme1n1 | awk \'/nvme1n1/ {print $16}\'',
+    conky_value = 'exec iostat -dx /dev/nvme1n1 | awk \'/nvme1n1/ {print $23}\'',
     from = {x = 100, y = 20},
     to = {x = 100, y = 0},
     background_thickness = 4,
@@ -176,7 +176,7 @@ elements = {
 },
 {
     kind = 'bar_graph',
-    conky_value = 'exec iostat -dx /dev/sda1 | awk \'/sda1/ {print $16}\'',
+    conky_value = 'exec iostat -dx /dev/sda1 | awk \'/sda1/ {print $23}\'',
     from = {x = 105, y = 20},
     to = {x = 105, y = 0},
     background_thickness = 4,
@@ -186,7 +186,7 @@ elements = {
 },
 {
     kind = 'bar_graph',
-    conky_value = 'exec iostat -dx /dev/sdb1 | awk \'/sdb1/ {print $16}\'',
+    conky_value = 'exec iostat -dx /dev/sdb1 | awk \'/sdb1/ {print $23}\'',
     from = {x = 110, y = 20},
     to = {x = 110, y = 0},
     background_thickness = 4,
@@ -194,24 +194,4 @@ elements = {
     bar_color = 0xAAAA00,
     background_color = 0x555555,
 },
---{
---    kind = 'bar_graph',
---    conky_value = 'exec iostat -dx /dev/sda | awk \'/^sda/ {print $16}\'',
---    from = {x = 75, y = 20},
---    to = {x = 75, y = 0},
---    background_thickness = 4,
---    bar_thickness = 4,
---    bar_color = 0xAAAA00,
---    background_color = 0x555555,
---},
---{
---    kind = 'bar_graph',
---    conky_value = 'exec iostat -dx /dev/sdb | awk \'/^sdb/ {print $16}\'',
---    from = {x = 80, y = 20},
---    to = {x = 80, y = 0},
---    background_thickness = 4,
---    bar_thickness = 4,
---    bar_color = 0xAAAA00,
---    background_color = 0x555555,
---},
 }
