@@ -5,6 +5,8 @@ Directories=actions/scalable,animations/scalable,apps/scalable,categories/scalab
 
 Example=directory-x-normal
 
+Inherits=Adwaita,hicolor
+
 [actions/scalable]
 Size=128
 Context=Actions

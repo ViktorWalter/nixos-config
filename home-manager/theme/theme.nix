@@ -3,11 +3,8 @@ let
   i3Dir = "${config.home.homeDirectory}/.i3";
 in
 {
-  home.file.".themes/Cold Night".source =
-    config.lib.file.mkOutOfStoreSymlink "${i3Dir}/theme/Cold Night";
-
-  home.file.".icons/Cold Night".source =
-    config.lib.file.mkOutOfStoreSymlink "${i3Dir}/icons/Cold Night";
+  home.file.".themes/Cold Night".source = ./theme/Cold_Night;
+  home.file.".icons/Cold Night".source = ./icons/Cold_Night;
     
   gtk = {
     enable = true;

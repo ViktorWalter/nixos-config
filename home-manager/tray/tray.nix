@@ -1,4 +1,4 @@
-{ hostName, pkgs, lib, ... }:
+{ hostName, pkgs, lib, config, ... }:
 let
   # "none"    -> no battery tray icon at all (e.g. a desktop with no battery)
   # "standard"-> stock cbatticon
@@ -31,6 +31,9 @@ in
       ExecStart = "${pkgs.pa_applet}/bin/pa-applet";
       Restart = "on-failure";
       RestartSec = 1;
+      Environment = [ # to make pa-applet use the system icon theme
+        "GDK_PIXBUF_MODULE_FILE=${pkgs.librsvg}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache"
+      ];
     };
     Install = {
       WantedBy = [ "graphical-session.target" ];

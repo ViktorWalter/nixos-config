@@ -23,6 +23,9 @@ let
 
   conkyDrawConfig = ./conky_draw_config_${hostName}.lua;
 
+
+  minWidth = if hostName == "viktorGPD" then "60" else "128";
+
   conkyConf = ''
     conky.config = {
       alignment = 'bottom_middle',
@@ -39,7 +42,7 @@ let
       gap_x = 0,
       gap_y = 0,
 
-      minimum_width = 128,
+      minimum_width = ${minWidth},
       minimum_height = 50,
 
       own_window = true,
@@ -63,10 +66,14 @@ let
     ]]
   '';
 
+ verticalOffset = if hostName == "viktorGPD" then "44" else "22";
+ horizontalOffset = if hostName == "viktorGPD" then "-500" else "0";
+
  conkyPositionScript = pkgs.writeShellScript "conky-position" ''
     set -eu
 
-    offset=22
+    verticalOffset=${verticalOffset}
+    horizontalOffset=${horizontalOffset}
 
     while true; do
       # Find the primary monitor:
@@ -98,8 +105,8 @@ let
             ${pkgs.gnused}/bin/sed 's/[^0-9 ]//g' | tr '\n' ' '
           )"
 
-          x=$((mx + (mw) / 2))
-          y=$((my + mh - offset))
+          x=$((mx + (mw / 2) + (horizontalOffset)))
+          y=$((my + mh - verticalOffset))
 
           ${pkgs.xdotool}/bin/xdotool windowmove "$window" "$x" "$y"
           ${pkgs.xdotool}/bin/xdotool windowraise "$window"
