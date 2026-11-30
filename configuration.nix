@@ -255,6 +255,7 @@ systemd.tmpfiles.rules = [
     gsettings-desktop-schemas
     glib
     cacert
+    xdotool
     ]) ++ (with fresh-pkgs; [
     vesktop
     wesnoth
