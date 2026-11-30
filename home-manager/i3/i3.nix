@@ -21,8 +21,6 @@ in
 
     extraConfig = ''
       # i3 config file (v4)
-      exec --no-startup-id /usr/lib/x86_64-linux-gnu/xfce4/notifyd/xfce4-notifyd
-
       exec --no-startup-id ssh-agent
       exec --no-startup-id nm-applet
       exec --no-startup-id blueman-applet

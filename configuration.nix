@@ -215,7 +215,6 @@ systemd.tmpfiles.rules = [
     thunar
     pavucontrol
     octave
-    xfce4-notifyd
     cava
     conky
     krita
