@@ -85,7 +85,6 @@
 
       mkHost = { hostName, system ? "x86_64-linux" }:
         nixpkgs.lib.nixosSystem {
-          inherit system;
           specialArgs = { inherit hostName athame-flake fresh-pkgs insect-flake nix-flatpak my-scripts-package klaxalk-scripts-package ros-overlay ros-pkgs; };
           modules = [
             nix-flatpak.nixosModules.nix-flatpak

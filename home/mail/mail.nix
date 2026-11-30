@@ -10,7 +10,7 @@
 # anonymization dictionary.
 # ---------------------------------------------------------------------------
 let
-  supPackage = sup-flake.packages.${pkgs.system}.sup;
+  supPackage = sup-flake.packages.${pkgs.stdenv.hostPlatform.system}.sup;
 
   # Source of https://github.com/UvA-FNWI/M365-IMAP, pinned to a commit.
   # Provides get_token.py (initial OAuth2 login) and refresh_token.py
