@@ -35,7 +35,7 @@ in
       set $mod3 Mod5
       set $mod4 Mod4
 
-      font pango:Terminus, Font Awesome 5 Free 9
+      font pango:Terminus, Font Awesome 5 Free 30px
 
       # Use Mouse+$mod to drag floating windows to their wanted position
       floating_modifier $mod
@@ -214,7 +214,7 @@ in
       smart_borders on
 
       # rofi launcher
-      bindsym $mod+d exec "rofi -combi-modi drun,run -show combi -modi combi -location 2 -terminal urxvt -font 'Terminus Bold 15'"
+      bindsym $mod+d exec "rofi -combi-modi drun,run -show combi -modi combi -location 2 -terminal urxvt -font 'Terminus Bold 20px'"
 
       # Pulse Audio controls
       bindsym --release $mod+Insert exec --no-startup-id xdotool key --clearmodifiers XF86AudioRaiseVolume

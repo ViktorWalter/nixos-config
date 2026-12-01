@@ -7,8 +7,8 @@
   programs.urxvt = {
     enable = true;
 
-    fonts = if hostName == "viktorGPD" then [ "xft:Terminus:size=24" ]
-            else                            [ "xft:Terminus:size=10" ];
+    fonts = if hostName == "viktorGPD" then [ "xft:Terminus:pixelsize=32" ]
+            else                            [ "xft:Terminus:pixelsize=14" ];
     
 
     iso14755 = false;
