@@ -1,15 +1,17 @@
-{ config, ... }:
+{ config, lib, hostName, ... }:
 
 {
-  home.file."Documents".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/SSD_S/Documents";
-  home.file."Pictures".source =  config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/SSD_S/Pictures";
-  home.file."Downloads".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/SSD_S/Downloads";
-  home.file."Videos".source =    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/SSD_S/Videos";
-  home.file."Music".source =     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/HDD_X/Music";
+  home.file = lib.mkIf (hostName == "viktorPC") {
+    "Documents".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/SSD_S/Documents";
+    "Pictures".source =  config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/SSD_S/Pictures";
+    "Downloads".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/SSD_S/Downloads";
+    "Videos".source =    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/SSD_S/Videos";
+    "Music".source =     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/HDD_X/Music";
+  };
 
   xdg.userDirs = {
     enable = true;
-    createDirectories = false; # home.file already manages these as symlinks
+    createDirectories = hostName != "viktorPC"; # on viktorPC home.file manages these as symlinks
 
     documents = "${config.home.homeDirectory}/Documents";
     download  = "${config.home.homeDirectory}/Downloads";
