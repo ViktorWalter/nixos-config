@@ -6,11 +6,11 @@
 # very first rebuild that adds a new substituter can't use it yet, and ends
 # up compiling ROS packages from source.
 #
-# This script seeds /etc/nix/nix.conf with the ROS substituters/keys right
-# now, restarts nix-daemon so it's active immediately, then does a
-# --dry-run build so you can see whether paths would be fetched (cache hit)
-# or built (cache miss) *before* committing to a full, possibly hours-long
-# rebuild.
+# This script seeds /etc/nix/nix.conf with the ROS (and MRS) substituters/
+# keys right now, restarts nix-daemon so it's active immediately, then does
+# a --dry-run build so you can see whether paths would be fetched (cache
+# hit) or built (cache miss) *before* committing to a full, possibly
+# hours-long rebuild.
 #
 # It only touches the live /etc/nix/nix.conf (which nixos-rebuild overwrites
 # anyway on the next successful switch); it does not change anything under
@@ -31,10 +31,10 @@ FLAKE_DIR="/etc/nixos"
 HOST="${1:-$(hostname)}"
 NIX_CONF="/etc/nix/nix.conf"
 
-SUBSTITUTERS="https://cache.nixos.org/ https://ros.cachix.org https://attic.iid.ciirc.cvut.cz/ros"
-TRUSTED_KEYS="cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= ros.cachix.org-1:dSyZxI8geDCJrwgvCOHDoAfOm5sV1wCPjBkKL+38Rvo= ros:JR95vUYsShSqfA1VTYoFt1Nz6uXasm5QrcOsGry9f6Q="
+SUBSTITUTERS="https://cache.nixos.org/ https://ros.cachix.org https://ctu-mrs.cachix.org https://attic.iid.ciirc.cvut.cz/ros"
+TRUSTED_KEYS="cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= ros.cachix.org-1:dSyZxI8geDCJrwgvCOHDoAfOm5sV1wCPjBkKL+38Rvo= ctu-mrs.cachix.org-1:dnw2ixFgGHfTb4bE1MWQTetAUJe9zqKUOBlrTjDuDMI= ros:JR95vUYsShSqfA1VTYoFt1Nz6uXasm5QrcOsGry9f6Q="
 
-echo "== Step 1: seed $NIX_CONF with ROS substituters/keys =="
+echo "== Step 1: seed $NIX_CONF with ROS/MRS substituters/keys =="
 cp -n "$NIX_CONF" "$NIX_CONF.bak-$(date +%s)" || true
 
 set_conf_key() {

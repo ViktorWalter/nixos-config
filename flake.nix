@@ -46,9 +46,14 @@
 
     ros-overlay.url = "github:lopsided98/nix-ros-overlay/master";
 
+    mrs-overlay = {
+      url = "github:ctu-mrs/nix-mrs-overlay";
+      inputs.nix-ros-overlay.follows = "ros-overlay";
+    };
+
   };
 
-  outputs = { self, nixpkgs, home-manager, athame-flake, nixpkgs-fresh, insect-flake, sup-flake, nix-flatpak, my-scripts-repo, klaxalk-scripts-repo, ros-overlay, ... }:
+  outputs = { self, nixpkgs, home-manager, athame-flake, nixpkgs-fresh, insect-flake, sup-flake, nix-flatpak, my-scripts-repo, klaxalk-scripts-repo, ros-overlay, mrs-overlay, ... }:
     let
  	    system = "x86_64-linux";
 
@@ -80,7 +85,11 @@
 
       ros-pkgs = import ros-overlay.inputs.nixpkgs { #so that ROS doesn't have to build from scratch with my nixpkgs
         inherit system;
-        overlays = [ ros-overlay.overlays.default ];
+        overlays = [
+          ros-overlay.overlays.default
+          mrs-overlay.overlays.default
+          #(import ./overlays/mrs-fixups.nix) # this fixes a dependency issue but forces a system rebuild - may not be worth it
+        ];
       };
 
       mkHost = { hostName, system ? "x86_64-linux" }:
