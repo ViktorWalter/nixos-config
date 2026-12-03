@@ -20,10 +20,10 @@
     ./joplin/joplin.nix
     ./teams/teams.nix
     ./mail/mail.nix
+    ./directories/directories.nix
   ]
 ++ lib.optionals  (lib.strings.trim hostName == "viktorPC") [
   ./picom/picom.nix
-  ./directories/directories.nix
   ./kodi/kodi.nix
 ];
 }
