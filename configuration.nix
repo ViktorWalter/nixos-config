@@ -26,7 +26,11 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.viktor = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [
+      "wheel" # enable sudo for the user
+      "video" 
+      "networkmanager" # to get geteduroam working
+    ];
     packages = with pkgs; [
       tree
     ];
