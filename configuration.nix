@@ -260,6 +260,7 @@ systemd.tmpfiles.rules = [
     glib
     cacert
     xdotool
+    simplescreenrecorder
     ]) ++ (with fresh-pkgs; [
     vesktop
     wesnoth

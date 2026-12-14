@@ -45,6 +45,35 @@
         type[group1]= "ONE_LEVEL",
           symbols[Group1]= [ ISO_Level3_Shift ]
       };
+
+      // Holding the Windows key turns hjkl into arrow keys (vim-style).
+      key <AC06> {
+        type[group1]= "FOUR_LEVEL",
+          type[group2]= "FOUR_LEVEL",
+          symbols[Group1]= [ h, H, Left, Left ],
+          symbols[Group2]= [ h, H, Left, Left ]
+      };
+
+      key <AC07> {
+        type[group1]= "FOUR_LEVEL",
+          type[group2]= "FOUR_LEVEL",
+          symbols[Group1]= [ j, J, Down, Down ],
+          symbols[Group2]= [ j, J, Down, Down ]
+      };
+
+      key <AC08> {
+        type[group1]= "FOUR_LEVEL",
+          type[group2]= "FOUR_LEVEL",
+          symbols[Group1]= [ k, K, Up, Up ],
+          symbols[Group2]= [ k, K, Up, Up ]
+      };
+
+      key <AC09> {
+        type[group1]= "FOUR_LEVEL",
+          type[group2]= "FOUR_LEVEL",
+          symbols[Group1]= [ l, L, Right, Right ],
+          symbols[Group2]= [ l, L, Right, Right ]
+      };
     };
   '';
 

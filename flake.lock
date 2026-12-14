@@ -166,6 +166,31 @@
         "type": "github"
       }
     },
+    "mrs-overlay": {
+      "inputs": {
+        "nix-ros-overlay": [
+          "ros-overlay"
+        ],
+        "nixpkgs": [
+          "mrs-overlay",
+          "nix-ros-overlay",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796308584,
+        "narHash": "sha256-7NRrNOIDxRfZQ674oxJqY0hZTPFrze+XncyjX9rJf2A=",
+        "owner": "ctu-mrs",
+        "repo": "nix-mrs-overlay",
+        "rev": "26ea8767b58910d21d500e3a526fea5ff1d21fa0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ctu-mrs",
+        "repo": "nix-mrs-overlay",
+        "type": "github"
+      }
+    },
     "my-scripts-repo": {
       "flake": false,
       "locked": {
@@ -284,6 +309,7 @@
         "home-manager": "home-manager",
         "insect-flake": "insect-flake",
         "klaxalk-scripts-repo": "klaxalk-scripts-repo",
+        "mrs-overlay": "mrs-overlay",
         "my-scripts-repo": "my-scripts-repo",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs_2",

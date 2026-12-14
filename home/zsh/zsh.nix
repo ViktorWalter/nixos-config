@@ -43,6 +43,9 @@ in
       unset zle_bracketed_paste
       unsetopt share_history
       setopt INC_APPEND_HISTORY
+      # Prevent a stray/simulated EOF (e.g. Athame sending Ctrl-D after a
+      # desync) from silently closing the shell.
+      setopt IGNOREEOF
   
       killp () {
   
