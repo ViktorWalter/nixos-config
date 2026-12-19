@@ -52,7 +52,6 @@
 
   #services.upower.enable = true;
   environment.systemPackages = (with pkgs; [
-    geteduroam-cli
     tlp
     libgpiod
     python313Packages.gpiod
@@ -60,6 +59,7 @@
     claude-code
   ]) ++
   ( with fresh-pkgs; [
+    geteduroam-cli
     opencode
     opencode-claude-auth
   ]
