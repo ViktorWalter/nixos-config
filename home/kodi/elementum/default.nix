@@ -30,8 +30,8 @@ let
     hash = "sha256-FPFg62449BJSB3wMIn7LvXvbLRWeSBsGXxq0XKBXDIQ=";
   };
   elementumLicense = fetchurl {
-    url = "https://raw.githubusercontent.com/fugkco/repository.elementumorg/refs/heads/deb4385/LICENSE";
-    hash = "sha256-5u/KXjuHRG7sgI13wSvVzwoaiqDN4HVBxUao0oK7rFs=";
+    url = "https://raw.githubusercontent.com/ElementumOrg/repository.elementumorg/refs/heads/master/LICENSE";
+    hash = "sha256-Mx51PfZJP9cAGXTu9VOEI5UnGc6QrqwZRwzz2aqKHds=";
   };
 in
 buildKodiAddon rec {

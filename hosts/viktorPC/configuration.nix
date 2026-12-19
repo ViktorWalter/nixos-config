@@ -119,6 +119,7 @@
     discord
     cinny-desktop
     claude-code
+    ente-auth
   ]) ++
   ( with fresh-pkgs; [
     opencode
